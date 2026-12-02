@@ -153,7 +153,7 @@ const vazio = {
   estoque: '',
   imagem_url: '',
   ativo: true,
-  ordem: null,
+  ordem: '',
   limite: '', // limite de resgates por pessoa (vouchers)
   codigos: '', // novos códigos a adicionar (um por linha)
 }
@@ -367,7 +367,7 @@ export function AdminRecompensas() {
             estoque: item.estoque == null ? '' : String(item.estoque),
             imagem_url: item.imagem_url || '',
             ativo: item.ativo,
-            ordem: item.ordem,
+            ordem: item.ordem == null ? '' : String(item.ordem),
             limite: item.limite_por_pessoa == null ? '' : String(item.limite_por_pessoa),
             codigos: '',
           }
@@ -443,7 +443,8 @@ export function AdminRecompensas() {
 
     const estoqueTxt = String(editando.estoque).trim()
     const estoque = estoqueTxt === '' ? null : Math.max(0, parseInt(estoqueTxt, 10) || 0)
-    const ordem = Number.isFinite(editando.ordem) ? editando.ordem : itens.length
+    const ordemTxt = String(editando.ordem ?? '').trim()
+    const ordem = ordemTxt === '' ? itens.length : Number(ordemTxt)
 
     const { data: savedId, error } = await supabase.rpc('admin_salvar_recompensa', {
       p_id: editando.id,
@@ -1107,6 +1108,23 @@ export function AdminRecompensas() {
               </div>
               <div className="mt-1.5 text-[11px] text-muted-2">
                 Deixe a quantidade em branco para estoque ilimitado. A cada resgate, ela diminui em 1.
+              </div>
+
+              {/* Ordem de exibição */}
+              <label className="mt-4 block text-[11px] font-semibold uppercase tracking-widest text-muted">
+                Ordem <span className="normal-case text-muted-2">(menor aparece primeiro)</span>
+              </label>
+              <input
+                value={editando.ordem}
+                onChange={(e) =>
+                  setEditando((s) => ({ ...s, ordem: e.target.value.replace(/\D/g, '') }))
+                }
+                inputMode="numeric"
+                placeholder="0"
+                className="mt-1.5 w-full rounded-card border border-line bg-surface px-4 py-3 text-sm outline-none placeholder:text-muted-2"
+              />
+              <div className="mt-1.5 text-[11px] text-muted-2">
+                Define a posição na lojinha. Ex.: 1, 2, 3… — o menor vem primeiro. Em branco, entra no fim.
               </div>
 
               {/* Ativo */}
