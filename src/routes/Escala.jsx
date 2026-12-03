@@ -15,6 +15,8 @@ import { supabase } from '../lib/supabase.js'
 // revezamento e "vale a partir de"), que o backend materializa semana a semana.
 // O líder pode fazer um ajuste PONTUAL num dia (override manual) sem mexer no molde.
 const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+// Cabeçalho do calendário do mês: a semana começa no domingo.
+const DIAS_CAB = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 
 // Férias: o tema não tem token azul, então uso um azul suave inline que fica
 // legível no claro e no escuro (distinto de Trabalho/accent e Folga/fill).
@@ -191,10 +193,10 @@ function Calendario() {
   const grid = useMemo(() => {
     const first = new Date(ano, mes, 1)
     const start = new Date(first)
-    start.setDate(1 - ((first.getDay() + 6) % 7)) // segunda na/antes da 1ª
+    start.setDate(1 - first.getDay()) // domingo na/antes da 1ª
     const last = new Date(ano, mes + 1, 0)
     const end = new Date(last)
-    end.setDate(last.getDate() + (6 - ((last.getDay() + 6) % 7))) // domingo na/depois da última
+    end.setDate(last.getDate() + (6 - last.getDay())) // sábado na/depois da última
     const days = []
     for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) days.push(new Date(d))
     return { days, startISO: isoLocal(start), endISO: isoLocal(end) }
@@ -284,7 +286,7 @@ function Calendario() {
       </div>
 
       <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-muted-2">
-        {DIAS.map((d) => (
+        {DIAS_CAB.map((d) => (
           <div key={d}>{d}</div>
         ))}
       </div>
