@@ -180,9 +180,9 @@ function CarrosselBrindes({ mostrarGanhador }) {
       <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {lista.map((b, i) => (
           <div key={b.foto || i} className="w-[46%] shrink-0 snap-start">
-            <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-card bg-white">
+            <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-card bg-white p-2.5">
               {b.foto ? (
-                <img src={b.foto} alt={b.nome} loading="lazy" className="h-full w-full object-contain" />
+                <img src={b.foto} alt={b.nome} loading="lazy" className="max-h-full max-w-full object-contain" />
               ) : (
                 <Gift size={40} className="text-accent/40" />
               )}
