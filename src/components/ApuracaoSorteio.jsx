@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Trophy, Loader2, RefreshCw, X, Dice5 } from 'lucide-react'
+import { Trophy, Loader2, RefreshCw, X, Dice5, Gift } from 'lucide-react'
 import { Section } from './Section.jsx'
 import { SorteioRoleta } from './SorteioRoleta.jsx'
 import { supabase } from '../lib/supabase.js'
@@ -88,7 +88,11 @@ export function ApuracaoSorteio() {
               <div key={p.id} className="card p-3">
                 <div className="hstack gap-3">
                   <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-card bg-white">
-                    {p.foto && <img src={p.foto} alt="" className="h-full w-full object-contain" />}
+                    {p.foto ? (
+                      <img src={p.foto} alt="" className="h-full w-full object-contain" />
+                    ) : (
+                      <Gift size={22} className="text-accent/40" />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-display text-sm font-bold leading-tight">{p.nome}</div>

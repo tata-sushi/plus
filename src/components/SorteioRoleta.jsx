@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Trophy, RefreshCw, Loader2 } from 'lucide-react'
+import { Trophy, RefreshCw, Loader2, Gift } from 'lucide-react'
 import { supabase } from '../lib/supabase.js'
 import { tapHaptic } from '../lib/haptics.js'
 
@@ -111,7 +111,11 @@ export function SorteioRoleta({ premio, onClose }) {
 
         {/* prêmio */}
         <div className="mx-auto mb-2 grid h-20 w-20 place-items-center overflow-hidden rounded-card bg-white">
-          {premio.foto && <img src={premio.foto} alt="" className="h-full w-full object-contain" />}
+          {premio.foto ? (
+            <img src={premio.foto} alt="" className="h-full w-full object-contain" />
+          ) : (
+            <Gift size={32} className="text-accent/40" />
+          )}
         </div>
         <div className="font-display text-sm font-bold leading-tight">{premio.nome}</div>
         {premio.categoria_nome && <div className="text-[12px] text-muted">{premio.categoria_nome}</div>}
