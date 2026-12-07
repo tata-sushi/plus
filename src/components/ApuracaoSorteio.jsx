@@ -52,14 +52,6 @@ export function ApuracaoSorteio() {
     carregar()
   }, [])
 
-  async function mudarCategoria(premio, slug) {
-    try {
-      await call('confra_sorteio_premio_salvar', { p_premio: premio.id, p_categoria: slug || '' })
-      await carregar()
-    } catch (e) {
-      avisar(e)
-    }
-  }
   async function desfazer(premio) {
     // eslint-disable-next-line no-alert
     if (!window.confirm('Desfazer o sorteio deste prêmio?')) return
@@ -96,19 +88,10 @@ export function ApuracaoSorteio() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-display text-sm font-bold leading-tight">{p.nome}</div>
-                    <div className="mt-1.5 hstack flex-wrap gap-2">
-                      <select
-                        value={p.categoria || ''}
-                        onChange={(e) => mudarCategoria(p, e.target.value)}
-                        className="rounded-pill border border-line bg-surface px-2.5 py-1 text-[12px] text-text"
-                      >
-                        <option value="">— categoria —</option>
-                        {cats.map((c) => (
-                          <option key={c.slug} value={c.slug}>
-                            {c.nome}
-                          </option>
-                        ))}
-                      </select>
+                    <div className="mt-1.5 hstack flex-wrap items-center gap-2">
+                      <span className="rounded-pill bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">
+                        {cats.find((c) => c.slug === p.categoria)?.nome || p.categoria || '— sem categoria —'}
+                      </span>
                       {p.categoria && <span className="text-[11px] text-muted-2">{p.elegiveis} elegíveis</span>}
                     </div>
                   </div>
