@@ -1,0 +1,439 @@
+{
+  "_sobre": "Fonte do desafio 'Quando a Emoção Decide' (trilha Saúde e Bem-Estar). Carregado em tata_plus.treinamentos: 'avaliacao' (jornada) e 'prova' (avaliação). Base: material de Cristiane Riccitella. Personagens e situações fictícios.",
+  "trilha": {
+    "nome": "Saúde e Bem-Estar",
+    "descricao": "Desafios para cuidar de você: emoções, saúde e bem-estar.",
+    "icone": "HeartPulse",
+    "ordem": 10,
+    "sequencial": false
+  },
+  "treinamento": {
+    "titulo": "Quando a Emoção Decide",
+    "descricao": "Entenda como suas emoções influenciam suas escolhas financeiras e aprenda a tomar decisões mais conscientes.",
+    "tipo": "conteudo",
+    "pontos": 20,
+    "ordem": 1
+  },
+  "avaliacao": {
+    "formato": "jornada",
+    "versao": 1,
+    "titulo": "Quando a Emoção Decide",
+    "subtitulo": "Emoções, dinheiro e escolhas conscientes.",
+    "categoria": "Saúde e Bem-Estar",
+    "publico": "Todos os colaboradores",
+    "duracao": "20 a 30 min",
+    "etapas": [
+      {
+        "titulo": "Boas-vindas",
+        "formato": "Card introdutório",
+        "telas": [
+          {
+            "tipo": "capa",
+            "cena": "equilibrio",
+            "saudacao": "Olá, {{user.first_name}}!",
+            "paragrafos": [
+              "Você já pensou em como suas emoções influenciam suas escolhas financeiras?",
+              "Neste desafio, vamos aprender a reconhecer impulsos e fazer escolhas mais conscientes."
+            ],
+            "nota": "As histórias são fictícias. Suas reflexões são só suas: nada do que você pensar aqui é registrado.",
+            "credito": "Conteúdo baseado no material de Cristiane Riccitella, especialista em Desenvolvimento Humano."
+          }
+        ]
+      },
+      {
+        "titulo": "Quando a emoção decide",
+        "formato": "História ilustrada",
+        "telas": [
+          {
+            "tipo": "historia",
+            "quadros": [
+              { "cena": "cansaco", "texto": "Ana teve um dia puxado. Trânsito, cobranças e um problema que não saiu da cabeça." },
+              { "cena": "notificacao", "texto": "No caminho de casa, o celular vibra: uma promessa de dinheiro rápido e um crédito pré-aprovado." },
+              { "cena": "emocoes", "texto": "Cansaço, estresse, frustração e ansiedade falam alto. A vontade é aliviar tudo isso agora." },
+              { "cena": "pausa", "texto": "Ana percebe o impulso. Não é falta de inteligência. É a emoção tentando resolver um desconforto com dinheiro." }
+            ],
+            "fecho": "Quase ninguém decide mal quando está bem. As decisões ruins surgem quando estamos cansados, frustrados ou em silêncio.",
+            "pergunta": {
+              "enunciado": "Pela história, o que mais pesou na vontade de Ana?",
+              "opcoes": [
+                { "texto": "Falta de conhecimento sobre dinheiro.", "feedback": "Não exatamente. Ana sabe lidar com dinheiro. O que pesou foi o estado emocional dela naquele momento." },
+                { "texto": "O cansaço e o estresse acumulados no dia.", "correta": true, "feedback": "Isso! Emoções intensas aumentam a vontade de alívio rápido. Perceber isso já é um primeiro passo." },
+                { "texto": "A certeza de que a oferta era vantajosa.", "feedback": "Ana não tinha certeza de nada. A oferta pareceu atraente porque ela buscava alívio, não porque era um bom negócio." }
+              ]
+            },
+            "dica": "Veja a história e responda a pergunta para continuar"
+          }
+        ]
+      },
+      {
+        "titulo": "O cérebro e a recompensa",
+        "formato": "Infográfico educativo",
+        "telas": [
+          {
+            "tipo": "explorar",
+            "titulo": "O que acontece por dentro",
+            "intro": "Emoção e razão trabalham juntas o tempo todo. Toque em cada parte para entender o que acontece.",
+            "itens": [
+              { "icone": "Zap", "titulo": "Estresse", "resumo": "O corpo entra em alerta", "texto": "Sob estresse intenso, o corpo se prepara para reagir. Pensar com calma e planejar fica mais difícil." },
+              { "icone": "Sparkles", "titulo": "Dopamina", "resumo": "Motivação e expectativa", "texto": "Ela participa da motivação, do aprendizado e da expectativa de recompensa. Não é “o químico do prazer”.", "extra": "Promessas de ganho rápido, como apostas e crédito fácil, podem ativar fortemente essa expectativa." },
+              { "icone": "Hourglass", "titulo": "Alívio imediato", "resumo": "Resolver agora", "texto": "Quando algo incomoda, buscamos o que alivia mais rápido. Surgem pensamentos como “agora vai” e “só mais uma vez”." },
+              { "icone": "Scale", "titulo": "Consequências", "resumo": "O depois perde espaço", "texto": "No calor da emoção, fica mais difícil avaliar riscos e pensar no depois. Mais difícil, mas não impossível." }
+            ],
+            "nota": "O cérebro não decide sozinho por nós. As emoções influenciam, mas sempre é possível criar uma pausa e escolher.",
+            "dica": "Toque nas 4 partes para continuar"
+          }
+        ]
+      },
+      {
+        "titulo": "As armadilhas da mente",
+        "formato": "Cards interativos",
+        "telas": [
+          {
+            "tipo": "cards",
+            "titulo": "Atalhos que enganam",
+            "intro": "Alguns atalhos mentais nos enganam. Não são fraqueza: fazem parte do funcionamento de todo ser humano.",
+            "cards": [
+              {
+                "icone": "Crosshair",
+                "titulo": "Ilusão de controle",
+                "gancho": "“Dessa vez eu sei o que fazer.”",
+                "conceito": "É acreditar que dá para controlar, com atenção ou estratégia, resultados que dependem do acaso.",
+                "exemplo": "Insistir nos “números da sorte” ou achar que conhece o time tão bem que não tem como perder.",
+                "reflexao": "O que, de verdade, está sob o meu controle nesta situação?"
+              },
+              {
+                "icone": "Target",
+                "titulo": "Viés do quase ganho",
+                "gancho": "“Faltou tão pouco!”",
+                "conceito": "Quando quase ganhamos, o cérebro reage como se estivesse perto do prêmio e quer tentar de novo.",
+                "exemplo": "Errar o placar por um gol dá a sensação de “quase”. Mas a chance da próxima aposta continua a mesma.",
+                "reflexao": "Quase ganhar ainda é perder. A próxima tentativa não fica mais fácil."
+              },
+              {
+                "icone": "Users",
+                "titulo": "Comparação social",
+                "gancho": "“Todo mundo está ganhando.”",
+                "conceito": "É medir a própria vida pelo que os outros mostram, como se só a gente estivesse ficando para trás.",
+                "exemplo": "Ver posts de ganhos nas redes e sentir que precisa tentar também. Quase ninguém posta as perdas.",
+                "reflexao": "Estou decidindo pelo que eu preciso ou pelo que vejo os outros mostrarem?"
+              }
+            ],
+            "dica": "Abra os 3 cards para continuar"
+          }
+        ]
+      },
+      {
+        "titulo": "A armadilha do dinheiro fácil",
+        "formato": "Mitos e verdades",
+        "telas": [
+          {
+            "tipo": "mitos",
+            "titulo": "Mito ou verdade?",
+            "intro": "Escolha uma opção em cada frase e veja a explicação.",
+            "itens": [
+              { "afirmacao": "Apostar pode ser uma boa forma de complementar a renda.", "verdade": false, "explicacao": "As apostas são planejadas para que, no total, quem organiza saia ganhando. Não são renda nem plano financeiro." },
+              { "afirmacao": "Depois de perder, apostar de novo é o jeito mais rápido de recuperar.", "verdade": false, "explicacao": "Tentar recuperar perdas apostando costuma aumentar o prejuízo. Esse “correr atrás” é um sinal de alerta." },
+              { "afirmacao": "Promessas de dinheiro rápido e fácil merecem desconfiança.", "verdade": true, "explicacao": "Ganho alto, rápido e sem risco não existe. Essas promessas falam com a emoção, não com a razão." },
+              { "afirmacao": "Crédito pré-aprovado é um dinheiro extra que está sobrando.", "verdade": false, "explicacao": "Crédito é dívida com juros. Ele alivia agora, mas a conta chega depois, muitas vezes maior." },
+              { "afirmacao": "Compras por impulso costumam acontecer em momentos de emoção intensa.", "verdade": true, "explicacao": "Cansaço, tristeza ou euforia aumentam a vontade de comprar para aliviar. Esperar um pouco ajuda a decidir melhor." },
+              { "afirmacao": "Um empréstimo sem planejamento resolve o problema de vez.", "verdade": false, "explicacao": "Sem um plano de pagamento, o empréstimo vira uma nova preocupação. O alívio passa, a dívida fica." }
+            ],
+            "destaque": {
+              "titulo": "Dinheiro disponível x dinheiro livre",
+              "itens": [
+                { "nome": "Disponível", "texto": "É o que está na conta ou no limite do cartão e do cheque especial." },
+                { "nome": "Livre", "texto": "É o que sobra depois das necessidades: moradia, alimentação, contas e transporte." }
+              ],
+              "pergunta": "Antes de decidir, pergunte: esse dinheiro é livre ou já tem destino?"
+            },
+            "dica": "Responda as 6 frases para continuar"
+          }
+        ]
+      },
+      {
+        "titulo": "O ciclo da decisão impulsiva",
+        "formato": "Infográfico interativo",
+        "telas": [
+          {
+            "tipo": "ciclo",
+            "titulo": "Um ciclo que pode se repetir",
+            "intro": "Às vezes, uma decisão impulsiva puxa a outra. Toque nas fases ou use os botões para percorrer o ciclo.",
+            "fases": [
+              { "nome": "Estresse", "texto": "Algo pesa: cansaço, preocupação, conflito ou contas apertadas.", "pausa": "Perceber a emoção antes de agir já diminui a força do impulso." },
+              { "nome": "Impulso", "texto": "Surge a vontade de resolver rápido: apostar, comprar ou pegar crédito.", "pausa": "Adiar a decisão. Com o tempo, a vontade costuma perder força." },
+              { "nome": "Alívio imediato", "texto": "Por um momento, a tensão diminui. O cérebro registra: “isso ajudou”." },
+              { "nome": "Perda", "texto": "O alívio passa. Fica o prejuízo, a dívida ou a compra que não era necessária." },
+              { "nome": "Culpa", "texto": "Aparecem culpa e vergonha. A pessoa se cobra e se sente sozinha.", "pausa": "Trocar a autocrítica por acolhimento. Errar faz parte, e dá para recomeçar." },
+              { "nome": "Silêncio", "texto": "Por vergonha, ela não conta para ninguém. Sem apoio, a pressão só cresce.", "pausa": "Conversar com alguém de confiança ou buscar apoio profissional." },
+              { "nome": "Novo estresse", "texto": "A preocupação aumenta e o ciclo pode recomeçar, às vezes mais forte." }
+            ],
+            "nota": "Esse é um ciclo possível, não obrigatório. Não acontece com todo mundo e pode ser interrompido em qualquer fase.",
+            "dica": "Percorra as 7 fases para continuar"
+          }
+        ]
+      },
+      {
+        "titulo": "O preço invisível",
+        "formato": "História ilustrada",
+        "telas": [
+          {
+            "tipo": "historia",
+            "quadros": [
+              { "cena": "noite", "texto": "Marcos fez algumas apostas para tentar fechar as contas do mês. Não deu certo. À noite, o sono não vem." },
+              { "cena": "foco", "texto": "No dia seguinte, a ansiedade vai junto para todo lado. Fica difícil se concentrar no que precisa ser feito." },
+              { "cena": "isolamento", "texto": "Ele passa a evitar os amigos e muda de assunto em casa. Sente culpa e vergonha, e guarda tudo para si." },
+              { "cena": "conversa", "texto": "Um dia, Marcos decide conversar com alguém de confiança. Dividir o peso alivia e abre caminhos." }
+            ],
+            "fecho": "O custo de uma decisão impulsiva nem sempre aparece no extrato. Ele pode ser emocional, familiar, social e profissional.",
+            "chips": ["Ansiedade", "Sono", "Culpa e vergonha", "Isolamento", "Família", "Concentração", "Bem-estar no trabalho"],
+            "dica": "Veja a história até o fim para continuar"
+          },
+          {
+            "tipo": "comparativo",
+            "titulo": "Impulso pontual x padrão repetitivo",
+            "intro": "Nem todo impulso é um problema. Toque nas duas opções e compare.",
+            "lados": [
+              { "nome": "Impulso pontual", "icone": "Clock", "itens": ["Acontece de vez em quando.", "É uma reação a algo que aconteceu.", "Depois, a pessoa aprende e segue em frente."] },
+              { "nome": "Padrão repetitivo", "icone": "Repeat", "itens": ["Vira hábito.", "O comportamento passa a ser um jeito de lidar com as emoções.", "Vem a culpa e, mesmo assim, se repete."] }
+            ],
+            "nota": "Reconhecer um padrão não é motivo de vergonha. É um sinal de que vale a pena buscar apoio.",
+            "dica": "Veja as duas opções para continuar"
+          }
+        ]
+      },
+      {
+        "titulo": "Antes de decidir",
+        "formato": "Simulador de decisão",
+        "telas": [
+          {
+            "tipo": "escolha",
+            "rotulo": "Situação 1 de 2",
+            "contexto": "Rafael teve um dia difícil e está preocupado com suas contas. Ao chegar em casa, recebe uma notificação de um aplicativo de apostas.",
+            "notificacao": { "titulo": "Aplicativo de apostas", "texto": "Bônus liberado! Aposte agora." },
+            "pergunta": "Qual seria a escolha mais consciente?",
+            "opcoes": [
+              { "texto": "Apostar para tentar resolver suas dificuldades financeiras.", "feedback": "Essa escolha nasce da emoção. Apostar não resolve as contas e pode aumentar o prejuízo e a preocupação." },
+              { "texto": "Reconhecer suas emoções e adiar a decisão até estar mais tranquilo.", "correta": true, "feedback": "Boa escolha! Dar nome à emoção e esperar reduz a força do impulso. Com calma, Rafael decide melhor." },
+              { "texto": "Utilizar o limite do cartão para tentar recuperar dinheiro apostando.", "feedback": "Usar crédito para apostar soma dois riscos: a dívida com juros e a chance de perder. O alívio seria curto." }
+            ],
+            "dica": "Encontre a escolha mais consciente para continuar"
+          },
+          {
+            "tipo": "escolha",
+            "rotulo": "Situação 2 de 2",
+            "contexto": "Bia recebeu o salário e, depois de uma semana cansativa, vê uma promoção “só hoje” de algo que não estava nos planos.",
+            "notificacao": { "titulo": "Loja on-line", "texto": "Só hoje! Últimas unidades com desconto." },
+            "pergunta": "O que ajuda Bia a decidir com mais consciência?",
+            "opcoes": [
+              { "texto": "Comprar na hora, porque a promoção acaba hoje.", "feedback": "A pressa é uma armadilha comum. Ofertas “só hoje” falam com a emoção, e quase sempre surgem outras." },
+              { "texto": "Parcelar no cartão, já que a parcela fica pequena.", "feedback": "Parcela pequena ainda é compromisso. Somadas, elas apertam o orçamento dos próximos meses." },
+              { "texto": "Esperar até o dia seguinte e ver se o valor cabe no dinheiro livre do mês.", "correta": true, "feedback": "Ótimo! Esperar um pouco e olhar o orçamento ajuda a separar o desejo do momento da necessidade real." }
+            ],
+            "dica": "Encontre a escolha mais consciente para continuar"
+          },
+          {
+            "tipo": "reflexao",
+            "titulo": "Uma pausa só sua",
+            "texto": "Pense, em silêncio, em uma decisão financeira que você tomou sob emoção. Não precisa contar para ninguém.",
+            "pergunta": "Que emoção estava no comando naquele momento?",
+            "emocoes": ["Estresse", "Medo", "Raiva", "Solidão", "Vergonha"],
+            "fecho": "Esse é o ponto central: quando a emoção decide sozinha, o preço costuma ser alto demais.",
+            "nota": "Nada é digitado nem registrado. Esta reflexão é só para você."
+          },
+          {
+            "tipo": "perguntas",
+            "titulo": "Ferramenta de pausa: 3 perguntas",
+            "intro": "Antes de uma decisão financeira, faça estas três perguntas. Toque em cada uma.",
+            "itens": [
+              { "icone": "Heart", "pergunta": "Que emoção está ativa agora?", "texto": "Dar nome ao que você sente ajuda a diminuir a força do impulso." },
+              { "icone": "Scale", "pergunta": "Isso resolve ou só alivia?", "texto": "O alívio passa rápido. Uma solução cuida do problema de verdade." },
+              { "icone": "Leaf", "pergunta": "Eu decidiria assim estando calmo?", "texto": "Se a resposta for não, espere. A decisão pode ficar para depois." }
+            ],
+            "dica": "Toque nas 3 perguntas para continuar"
+          },
+          {
+            "tipo": "lista",
+            "titulo": "Caminhos que ajudam",
+            "intro": "Interromper esse padrão não começa com força de vontade. Começa com consciência emocional.",
+            "grupos": [
+              { "icone": "Brain", "titulo": "Autorregulação", "itens": ["Reconheça seus gatilhos emocionais antes de decidir.", "Crie uma pausa entre o impulso e a ação.", "Evite decisões financeiras em momentos de emoção intensa."] },
+              { "icone": "Wallet", "titulo": "Planejamento", "itens": ["Construa uma rotina simples para acompanhar o que entra e o que sai.", "Separe o que é necessidade do que é desejo antes de gastar."] },
+              { "icone": "Sprout", "titulo": "Autocuidado", "itens": ["Converse com alguém de confiança quando algo pesar.", "Busque apoio psicológico, não apenas soluções financeiras."] }
+            ],
+            "citacao": "Autorregulação não é rigidez. É cuidado com o próprio estado interno."
+          }
+        ]
+      },
+      {
+        "titulo": "Quando buscar ajuda",
+        "formato": "Guia visual",
+        "telas": [
+          {
+            "tipo": "guia",
+            "titulo": "Você não precisa passar por isso sozinho",
+            "intro": "Buscar ajuda é uma forma de autocuidado. Fique atento a estes sinais, em você ou em alguém próximo.",
+            "sinais": [
+              { "icone": "Hand", "texto": "Dificuldade de parar, mesmo querendo." },
+              { "icone": "Repeat", "texto": "Decisões impulsivas que se repetem." },
+              { "icone": "CloudRain", "texto": "Sofrimento emocional intenso." },
+              { "icone": "TrendingDown", "texto": "Prejuízos financeiros recorrentes." },
+              { "icone": "Users", "texto": "Relações afetadas, em casa ou com amigos." },
+              { "icone": "RotateCcw", "texto": "Tentativas frequentes de recuperar perdas apostando." }
+            ],
+            "canais": [
+              { "icone": "Stethoscope", "nome": "UBS", "descricao": "Unidade Básica de Saúde", "texto": "Porta de entrada do SUS. A equipe acolhe, orienta e, se preciso, encaminha para atendimento especializado.", "selo": "Gratuito" },
+              { "icone": "HeartHandshake", "nome": "CAPS", "descricao": "Centro de Atenção Psicossocial", "texto": "Atendimento especializado do SUS em saúde mental, inclusive para problemas com jogos e apostas.", "selo": "Gratuito" },
+              { "icone": "Brain", "nome": "Psicologia", "descricao": "Profissionais de Psicologia", "texto": "A psicoterapia ajuda a entender gatilhos e a criar estratégias. A Terapia Cognitivo-Comportamental é uma das mais estudadas." },
+              { "icone": "Users", "nome": "Jogadores Anônimos", "descricao": "Grupos de apoio", "texto": "Encontros entre pessoas que vivem situações parecidas, presenciais ou on-line.", "selo": "Gratuito" },
+              { "icone": "Phone", "nome": "CVV · 188", "descricao": "Centro de Valorização da Vida", "texto": "Apoio emocional 24h, por telefone ou pelo site cvv.org.br. Não é especializado em jogos, mas acolhe quem precisa conversar.", "selo": "Gratuito · 24h", "acao": { "rotulo": "Ligar para o 188", "href": "tel:188" } }
+            ],
+            "nota": "Em uma emergência, procure o pronto atendimento mais próximo ou ligue 192 (SAMU).",
+            "fecho": "Pedir ajuda não é fraqueza. É cuidar de você.",
+            "botao": "Ir para a avaliação"
+          }
+        ]
+      },
+      {
+        "titulo": "Avaliação de conhecimento",
+        "formato": "Questionário",
+        "telas": [
+          {
+            "tipo": "prova",
+            "intro": "São 10 perguntas, uma de cada vez, com explicação na hora. Errou? Leia a explicação e tente outra alternativa."
+          }
+        ]
+      },
+      {
+        "titulo": "Encerramento",
+        "formato": "Card de conclusão",
+        "telas": [
+          {
+            "tipo": "fim",
+            "titulo": "Parabéns, {{user.first_name}}!",
+            "textos": [
+              "Cuidar das suas emoções também é uma forma de cuidar da sua saúde financeira e do seu futuro.",
+              "Cada escolha consciente faz a diferença."
+            ],
+            "citacao": "O maior risco não é perder dinheiro. É perder a capacidade de decidir com clareza.",
+            "autor": "Cristiane Riccitella"
+          }
+        ]
+      }
+    ]
+  },
+  "prova": {
+    "aprovacao": 100,
+    "questoes": [
+      {
+        "id": "q1",
+        "tema": "Influência das emoções",
+        "enunciado": "Segundo o desafio, em que momentos as decisões financeiras ruins costumam acontecer?",
+        "opcoes": [
+          { "id": "a", "texto": "Quando a pessoa tem pouco conhecimento sobre finanças.", "feedback": "Conhecimento ajuda, mas não é o principal. Quem entende de dinheiro também decide mal quando está emocionalmente abalado." },
+          { "id": "b", "texto": "Quando a pessoa está cansada, frustrada ou passando por algo em silêncio.", "correta": true, "feedback": "Isso mesmo. Emoções intensas aumentam a vontade de alívio rápido e pesam nas escolhas." },
+          { "id": "c", "texto": "Quando surge uma oportunidade realmente vantajosa.", "feedback": "Não é bem isso. A oferta parece vantajosa justamente quando estamos emocionalmente abalados e buscando alívio." },
+          { "id": "d", "texto": "Apenas no começo do mês, quando o salário cai.", "feedback": "A data não é o ponto principal. O que pesa é o estado emocional no momento da decisão." }
+        ]
+      },
+      {
+        "id": "q2",
+        "tema": "Tomada de decisão sob estresse",
+        "enunciado": "O que tende a acontecer com a tomada de decisão quando estamos sob estresse intenso?",
+        "opcoes": [
+          { "id": "a", "texto": "Avaliar riscos e pensar no longo prazo fica mais difícil.", "correta": true, "feedback": "Exato. Sob estresse, o foco vai para o alívio rápido e as consequências ficam em segundo plano." },
+          { "id": "b", "texto": "A pessoa passa a planejar melhor, porque está em alerta.", "feedback": "O alerta não melhora o planejamento. Ele encurta o pensamento e prioriza resolver tudo agora." },
+          { "id": "c", "texto": "As decisões ficam mais lentas e cuidadosas.", "feedback": "Costuma ser o contrário: a pressa aumenta e a análise cuidadosa diminui." },
+          { "id": "d", "texto": "O estresse não interfere nas escolhas financeiras.", "feedback": "Interfere, sim. Por isso vale criar uma pausa antes de decidir sob pressão." }
+        ]
+      },
+      {
+        "id": "q3",
+        "tema": "Sistema de recompensa",
+        "enunciado": "Qual afirmação sobre a dopamina está de acordo com o desafio?",
+        "opcoes": [
+          { "id": "a", "texto": "É o hormônio do prazer e controla todas as nossas decisões.", "feedback": "Essa ideia é simples demais. A dopamina participa de vários processos e não decide por nós." },
+          { "id": "b", "texto": "Só entra em ação quando ganhamos dinheiro de verdade.", "feedback": "Não só. A expectativa de uma recompensa, como uma promessa de ganho, já ativa esse sistema." },
+          { "id": "c", "texto": "Participa da motivação e da expectativa de recompensa, que promessas de ganho rápido podem ativar fortemente.", "correta": true, "feedback": "Isso! Ela está ligada à motivação e à expectativa. Por isso promessas de ganho rápido atraem tanto." },
+          { "id": "d", "texto": "Ajuda o cérebro a avaliar com calma as consequências futuras.", "feedback": "Não é bem assim. A expectativa de recompensa puxa para o agora, e o longo prazo pode perder espaço." }
+        ]
+      },
+      {
+        "id": "q4",
+        "tema": "Vieses cognitivos",
+        "enunciado": "Alguém erra o resultado de uma aposta por pouco e sente que “quase ganhou”. O que o viés do quase ganho explica?",
+        "opcoes": [
+          { "id": "a", "texto": "Que a chance de ganhar na próxima tentativa aumentou.", "feedback": "Não aumentou. Em jogos de acaso, cada tentativa tem a mesma chance, por mais perto que a anterior tenha chegado." },
+          { "id": "b", "texto": "Que a pessoa tem talento e deve continuar tentando.", "feedback": "Essa é a armadilha: o “quase” parece mérito, mas o resultado dependeu do acaso." },
+          { "id": "c", "texto": "Que perder por pouco é bem diferente de perder.", "feedback": "Na prática, quase ganhar é perder. É a sensação que engana." },
+          { "id": "d", "texto": "Que o cérebro reage ao “quase” como se estivesse perto do prêmio, estimulando a repetição.", "correta": true, "feedback": "Exatamente. O “quase” gera vontade de tentar de novo, sem que a chance real mude." }
+        ]
+      },
+      {
+        "id": "q5",
+        "tema": "Vieses cognitivos",
+        "enunciado": "O que é a ilusão de controle?",
+        "opcoes": [
+          { "id": "a", "texto": "Planejar o orçamento do mês com antecedência.", "feedback": "Planejar é uma escolha consciente, não uma ilusão. A ilusão de controle envolve resultados que dependem do acaso." },
+          { "id": "b", "texto": "Acreditar que, com atenção ou estratégia, é possível controlar resultados que dependem do acaso.", "correta": true, "feedback": "Isso mesmo. Em situações de acaso, nenhuma estratégia garante o resultado." },
+          { "id": "c", "texto": "Sentir que outras pessoas estão ganhando mais dinheiro.", "feedback": "Essa é a comparação social, outro atalho mental que vimos no desafio." },
+          { "id": "d", "texto": "Perceber uma emoção antes de tomar uma decisão.", "feedback": "Isso é consciência emocional, uma aliada das boas escolhas, não uma armadilha." }
+        ]
+      },
+      {
+        "id": "q6",
+        "tema": "Riscos das apostas",
+        "enunciado": "Depois de perder dinheiro em apostas, qual atitude é a mais consciente?",
+        "opcoes": [
+          { "id": "a", "texto": "Apostar um valor maior para recuperar mais rápido.", "feedback": "Tentar recuperar perdas apostando costuma aumentar o prejuízo. É um sinal de alerta." },
+          { "id": "b", "texto": "Pegar um empréstimo para continuar tentando.", "feedback": "Somar dívida e aposta aumenta o risco. O alívio seria curto e o problema, maior." },
+          { "id": "c", "texto": "Parar, aceitar a perda e, se for difícil, buscar apoio.", "correta": true, "feedback": "Boa! Interromper a tentativa de recuperar e pedir ajuda quebra o ciclo." },
+          { "id": "d", "texto": "Esconder a situação de todos até conseguir resolver sozinho.", "feedback": "O silêncio aumenta a pressão. Conversar com alguém de confiança ajuda a sair do ciclo." }
+        ]
+      },
+      {
+        "id": "q7",
+        "tema": "Impulsividade financeira",
+        "enunciado": "Qual é a diferença entre dinheiro disponível e dinheiro livre?",
+        "opcoes": [
+          { "id": "a", "texto": "Não há diferença: todo dinheiro na conta pode ser usado.", "feedback": "Há diferença. Parte do que está na conta já tem destino, como moradia e contas." },
+          { "id": "b", "texto": "Dinheiro livre é o limite do cartão e do cheque especial.", "feedback": "Limite é crédito, ou seja, dívida com juros. Não é dinheiro livre." },
+          { "id": "c", "texto": "Dinheiro disponível é só o que sobra no fim do mês.", "feedback": "É o contrário. Disponível é o que está na conta ou no limite. Livre é o que sobra depois das necessidades." },
+          { "id": "d", "texto": "Disponível é o que está na conta ou no limite; livre é o que sobra depois das necessidades essenciais.", "correta": true, "feedback": "Perfeito. Antes de decidir, vale perguntar se o dinheiro é livre ou se já tem destino." }
+        ]
+      },
+      {
+        "id": "q8",
+        "tema": "Consequências emocionais",
+        "enunciado": "Além do dinheiro, quais impactos uma decisão impulsiva pode trazer?",
+        "opcoes": [
+          { "id": "a", "texto": "Ansiedade, alterações no sono, culpa, isolamento e dificuldade de concentração.", "correta": true, "feedback": "Isso. O custo pode ser emocional, familiar, social e profissional, não só financeiro." },
+          { "id": "b", "texto": "Nenhum, se o valor perdido for pequeno.", "feedback": "Mesmo valores pequenos podem gerar culpa e preocupação, principalmente quando a situação se repete." },
+          { "id": "c", "texto": "Apenas a perda financeira, que se resolve com o tempo.", "feedback": "O dinheiro é só uma parte. Vergonha, isolamento e conflitos podem pesar até mais." },
+          { "id": "d", "texto": "Apenas impactos no trabalho, como atrasos e faltas.", "feedback": "O trabalho pode ser afetado, mas os impactos vão além: sono, relações e bem-estar também." }
+        ]
+      },
+      {
+        "id": "q9",
+        "tema": "Autorregulação",
+        "enunciado": "Quais são as três perguntas da ferramenta de pausa?",
+        "opcoes": [
+          { "id": "a", "texto": "Quanto vou ganhar? Quando vou ganhar? Quem já ganhou?", "feedback": "Essas perguntas olham só para a recompensa. A ferramenta de pausa olha para a emoção." },
+          { "id": "b", "texto": "Tenho limite no cartão? Posso parcelar? Alguém vai saber?", "feedback": "Essas perguntas facilitam o impulso em vez de criar uma pausa." },
+          { "id": "c", "texto": "Que emoção está ativa agora? Isso resolve ou só alivia? Eu decidiria assim estando calmo?", "correta": true, "feedback": "Isso! Essas três perguntas criam um espaço entre o impulso e a ação." },
+          { "id": "d", "texto": "Os outros estão fazendo? Vou perder a chance? Por que não agora?", "feedback": "Essas perguntas reforçam a pressa e a comparação social, que são armadilhas." }
+        ]
+      },
+      {
+        "id": "q10",
+        "tema": "Busca por apoio",
+        "enunciado": "Sobre buscar ajuda, qual afirmação está correta?",
+        "opcoes": [
+          { "id": "a", "texto": "Buscar ajuda é sinal de fraqueza e deve ser a última opção.", "feedback": "Buscar ajuda é uma forma de autocuidado. E quanto antes, melhor." },
+          { "id": "b", "texto": "O CVV, pelo 188, é um serviço especializado em tratar problemas com jogos.", "feedback": "O CVV oferece apoio emocional 24 horas. Ele acolhe, mas o cuidado especializado fica com o SUS, a Psicologia e os grupos de apoio." },
+          { "id": "c", "texto": "Só vale procurar apoio quando a dívida já está muito alta.", "feedback": "Não é preciso esperar. Sinais como repetição e sofrimento intenso já são motivo para buscar apoio." },
+          { "id": "d", "texto": "UBS, CAPS, profissionais de Psicologia e grupos como Jogadores Anônimos são caminhos possíveis de apoio.", "correta": true, "feedback": "Isso mesmo. E o CVV, pelo 188, oferece apoio emocional a qualquer hora." }
+        ]
+      }
+    ]
+  }
+}

@@ -35,6 +35,7 @@ import { Submodulo, GrupoUnidade } from '../components/Submodulo.jsx'
 import { CodigoEtica } from '../components/CodigoEtica.jsx'
 import { LeituraProva } from '../components/LeituraProva.jsx'
 import { Avaliacao } from '../components/Avaliacao.jsx'
+import { JornadaDesafio } from '../components/JornadaDesafio.jsx'
 import { EscalaCard } from '../components/EscalaCards.jsx'
 import { AvaliacaoWidget } from '../components/AvaliacaoWidgets.jsx'
 import { ClimaWidget } from '../components/ClimaWidgets.jsx'
@@ -103,6 +104,7 @@ function Detalhe({
   onEnviarAvaliacao,
   onAssinarCodigo,
   onResgatar,
+  onFinalizarJornada,
   concluindo,
 }) {
   const { usuario } = useAuth()
@@ -176,7 +178,8 @@ function Detalhe({
   const ehLeituraProva = ehPdf && ehProva
   const ehPerfilDisc = data?.avaliacao?.perfil === 'disc' // questionário DISC (Soft Skill)
   const ehQuadrinho = data?.avaliacao?.formato === 'quadrinho' // história em quadrinho (tela cheia)
-  const ehAvaliacao = !!data?.avaliacao && !ehPerfilDisc && !ehQuadrinho // desafio de nota/NPS
+  const ehJornada = data?.avaliacao?.formato === 'jornada' // jornada guiada em etapas (ex.: Quando a Emoção Decide)
+  const ehAvaliacao = !!data?.avaliacao && !ehPerfilDisc && !ehQuadrinho && !ehJornada // desafio de nota/NPS
   // conteúdo "rico" = texto e/ou prova (pode ter vídeo junto) → rola numa tela só
   const ehRico = temHtml || ehProva
   const ehSoVideos = ehVideos && !ehRico
@@ -498,6 +501,18 @@ function Detalhe({
             })()}
           </div>
         </div>
+      ) : ehJornada ? (
+        <JornadaDesafio
+          treinoId={treino.id}
+          pontos={data.pontos ?? treino.pontos}
+          config={data.avaliacao}
+          prova={data.prova}
+          concluido={data.concluido}
+          personalizar={personalizar}
+          onEnviarProva={(resp) => onEnviarProva(treino, resp, { manterAberto: true })}
+          onFinalizar={onFinalizarJornada}
+          onFechar={onFechar}
+        />
       ) : ehAvaliacao ? (
         <Avaliacao
           introHtml={personalizar(data.conteudo_html || '')}
@@ -639,7 +654,7 @@ function Detalhe({
         </div>
       )}
 
-      {!ehCodigo && !ehEnvio && !ehReconhecimento && !ehLeituraProva && !ehAvaliacao && !ehPerfilDisc && (
+      {!ehCodigo && !ehEnvio && !ehReconhecimento && !ehLeituraProva && !ehAvaliacao && !ehPerfilDisc && !ehJornada && (
       <div className="safe-bottom border-t border-line px-5 py-3">
         {treino.titulo === 'Rádio Tatá' && (
           <button
@@ -808,22 +823,30 @@ export function Treinamentos() {
 
   // Envio da prova: a correção é no servidor. Aprovado → conclui e celebra;
   // reprovado → devolve o placar pro Detalhe destacar as questões erradas.
-  async function enviarProva(item, respostas) {
+  // manterAberto (jornada guiada): não fecha o desafio ao aprovar, pra mostrar
+  // o card de encerramento antes da celebração; devolve os pontos e o motivo.
+  async function enviarProva(item, respostas, { manterAberto = false } = {}) {
     const { data, error } = await supabase.rpc('responder_prova', {
       p_treino: item.id,
       p_respostas: respostas,
     })
     if (!error && data?.ok && data.aprovado) {
+      if (manterAberto) {
+        carregar()
+        return { aprovado: true, pontos: Number(data.pontos) || 0 }
+      }
       setDetalhe(null)
       setCelebrando({ pontos: Number(data.pontos) || 0 })
       carregar()
       return { aprovado: true }
     }
     if (data?.erro === 'limite_diario') {
+      if (manterAberto) return { aprovado: false, limite: true }
       setDetalhe(null)
       setAviso('Você já concluiu 3 desafios hoje. Volte amanhã! 👋')
       return { aprovado: true }
     }
+    if (manterAberto && data?.erro) return { aprovado: false, erro: data.erro }
     if (data?.erro === 'aguarde') {
       return {
         aprovado: false,
@@ -842,6 +865,12 @@ export function Treinamentos() {
       }
     }
     return { aprovado: false, erro: true }
+  }
+
+  // Jornada guiada: depois do card de encerramento, fecha e celebra.
+  function finalizarJornada(pontos) {
+    setDetalhe(null)
+    if ((Number(pontos) || 0) > 0) setCelebrando({ pontos: Number(pontos) })
   }
 
   // Envio da avaliação (nota/NPS): conclui o desafio e credita os pontos.
@@ -1218,6 +1247,7 @@ export function Treinamentos() {
           onEnviarAvaliacao={enviarAvaliacao}
           onAssinarCodigo={assinarCodigo}
           onResgatar={resgatarReconhecimento}
+          onFinalizarJornada={finalizarJornada}
           concluindo={concluindo}
         />
       )}
