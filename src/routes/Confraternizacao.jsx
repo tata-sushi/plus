@@ -159,15 +159,55 @@ const BRINDES = [
   { foto: '/brindes/b12.jpg', nome: 'Panettone Ofner' },
 ]
 
+// Embaralha a vitrine a cada visita, intercalando as categorias (evita duas
+// seguidas da mesma) e os repetidos (ex.: "Vinho espumante … (1 de 6)").
+// O sorteio de cada posição pesa pelo que sobra de cada categoria, pra
+// nenhuma "encalhar" no fim da lista.
+function embaralharVitrine(lista) {
+  const base = (n) => String(n || '').replace(/\s*\(\d+ de \d+\)\s*$/, '')
+  const resto = [...lista]
+  for (let i = resto.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[resto[i], resto[j]] = [resto[j], resto[i]]
+  }
+  const saida = []
+  while (resto.length) {
+    const ult = saida[saida.length - 1]
+    const cont = {}
+    resto.forEach((b) => {
+      cont[b.categoria] = (cont[b.categoria] || 0) + 1
+    })
+    const cands = resto
+      .map((b, i) => [b, i])
+      .filter(([b]) => !ult || (b.categoria !== ult.categoria && base(b.nome) !== base(ult.nome)))
+    let idx = 0
+    if (cands.length) {
+      const pesos = cands.map(([b]) => cont[b.categoria])
+      let r = Math.random() * pesos.reduce((a, p) => a + p, 0)
+      idx = cands[cands.length - 1][1]
+      for (let k = 0; k < cands.length; k++) {
+        r -= pesos[k]
+        if (r <= 0) {
+          idx = cands[k][1]
+          break
+        }
+      }
+    }
+    saida.push(resto.splice(idx, 1)[0])
+  }
+  return saida
+}
+
 // Carrossel de prêmios — puxa do banco (confra_sorteio_vitrine) a categoria e o
-// ganhador de cada prêmio. Fallback pra lista fixa (BRINDES) enquanto carrega.
-// O ganhador só aparece quando `mostrarGanhador` (em teste, só mat 7).
+// ganhador de cada prêmio, em ordem embaralhada. Fallback pra lista fixa
+// (BRINDES) enquanto carrega. O ganhador só aparece quando `mostrarGanhador`
+// (em teste, só mat 7).
 function CarrosselBrindes({ mostrarGanhador }) {
   const [itens, setItens] = useState(null)
   useEffect(() => {
     let ativo = true
     supabase.rpc('confra_sorteio_vitrine').then(({ data }) => {
-      if (ativo) setItens(Array.isArray(data) ? data : [])
+      if (ativo) setItens(Array.isArray(data) ? embaralharVitrine(data) : [])
     })
     return () => {
       ativo = false
@@ -179,7 +219,7 @@ function CarrosselBrindes({ mostrarGanhador }) {
       <p className="mb-2 text-[13px] font-semibold text-text">Veja algumas das nossas premiações 🎁</p>
       <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {lista.map((b, i) => (
-          <div key={b.foto || i} className="w-[46%] shrink-0 snap-start">
+          <div key={`${b.nome}-${i}`} className="w-[46%] shrink-0 snap-start">
             <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-card bg-white p-2.5">
               {b.foto ? (
                 <img src={b.foto} alt={b.nome} loading="lazy" className="max-h-full max-w-full object-contain" />
