@@ -28,6 +28,7 @@ const ERROS = {
   destino_invalido: 'Não é possível transferir para você mesmo.',
   destino_inexistente: 'Colaborador não encontrado.',
   sem_acesso: 'Sessão expirada. Entre novamente.',
+  so_admin: 'As transferências de pontos estão pausadas.',
 }
 
 export function Perfil() {
@@ -190,7 +191,9 @@ export function Perfil() {
         </div>
       </div>
 
-      {/* Transferir saldo */}
+      {/* Transferir saldo: congelado para colaboradores, só admin transfere
+          (a trava de verdade está no transferir_pontos, no servidor) */}
+      {usuario?.podePublicar && (
       <Section className="reveal reveal-1 mt-5" title="Carteira">
         {feito ? (
           <Card>
@@ -249,6 +252,7 @@ export function Perfil() {
           </button>
         )}
       </Section>
+      )}
 
       {/* Conquistas */}
       <Section
