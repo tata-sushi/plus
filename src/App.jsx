@@ -70,6 +70,15 @@ const Comprovante = lazy(() => import('./routes/Comprovante.jsx'))
 // Votação de melhor fantasia de Halloween — sazonal, carregado sob demanda.
 const FantasiasHalloween = lazy(() => import('./routes/FantasiasHalloween.jsx'))
 
+// Rota restrita a admin. Enquanto o perfil carrega, não redireciona (evita mandar
+// o admin para a Home num link direto antes de saber quem ele é).
+function SoAdmin({ children }) {
+  const { usuario } = useAuth()
+  if (!usuario) return null
+  return usuario.podePublicar ? children : <Navigate to="/" replace />
+}
+
+
 function Splash() {
   return (
     <div className="grid min-h-screen place-items-center bg-bg">
@@ -120,7 +129,8 @@ export function App() {
         <Route path="/ouvidoria" element={<Ouvidoria />} />
         <Route path="/cardapio" element={<Cardapio />} />
         <Route path="/avaliar" element={<Avaliar />} />
-        <Route path="/confraternizacao" element={<Confraternizacao />} />
+        {/* Confraternização 2026 encerrada (26/12): só admin abre, para consultar o sorteio. */}
+        <Route path="/confraternizacao" element={<SoAdmin><Confraternizacao /></SoAdmin>} />
         <Route path="/comunidade" element={<Comunidade />} />
         <Route path="/reconhecimentos" element={<Navigate to="/minha-experiencia" replace />} />
         <Route path="/passatempos" element={<Passatempos />} />

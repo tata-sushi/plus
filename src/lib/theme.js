@@ -1,11 +1,11 @@
 // Tema do app — persistido no aparelho e aplicado no <html data-theme>.
-// Valores: 'light' | 'dark' | 'natal' (sazonal: verde-pinho + dourado). O Natal
-// é forçado 1x pra todo mundo no boot (ver index.html, trava tp_natal_forced) e
-// NÃO fica no seletor de Contraste — quem sai dele não volta pela interface.
+// Valores: 'light' | 'dark'. O tema sazonal de Natal (2026) foi encerrado em
+// 26/12: quem ainda tinha 'natal' salvo volta para o padrão (claro). O CSS e o
+// NatalDecor continuam no código, desligados, para reaproveitar no próximo ano.
 const KEY = 'tp_theme'
-const TEMAS = ['light', 'dark', 'natal']
+const TEMAS = ['light', 'dark']
 
-const corDaBarra = (t) => (t === 'light' ? '#F5F4F1' : t === 'natal' ? '#0d2619' : '#0A0A0A')
+const corDaBarra = (t) => (t === 'light' ? '#F5F4F1' : '#0A0A0A')
 
 export function getTheme() {
   try {

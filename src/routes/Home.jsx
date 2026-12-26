@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Flag, ShoppingBag, Star, Network, Sun, Check, X, KanbanSquare, SprayCan, Radio as RadioIcon, Puzzle, UtensilsCrossed, Trophy, CalendarClock, FileSignature, ReceiptText, QrCode, HeartHandshake, Lightbulb, PartyPopper } from 'lucide-react'
+import { Flag, ShoppingBag, Star, Network, Sun, Check, X, KanbanSquare, SprayCan, Radio as RadioIcon, Puzzle, UtensilsCrossed, Trophy, CalendarClock, FileSignature, ReceiptText, QrCode, HeartHandshake, Lightbulb } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { Header } from '../components/Header.jsx'
 import { Section } from '../components/Section.jsx'
 import { Card } from '../components/Card.jsx'
 import { AtalhosGovernanca } from '../components/AtalhosGovernanca.jsx'
-import { NatalDecor } from '../components/NatalDecor.jsx'
 import { ProgressRing } from '../components/ProgressRing.jsx'
 import { Avatar } from '../components/Avatar.jsx'
 import { Carrossel } from '../components/Carrossel.jsx'
@@ -254,12 +253,7 @@ export function Home() {
     { to: '/documentos', badgeIcon: FileSignature, title: 'Documentos', subtitle: 'Documentos para assinar', badge: docsPend },
     { to: '/holerites', badgeIcon: ReceiptText, title: 'Holerite', subtitle: 'Seus holerites' },
     { to: '/check-in', badgeIcon: QrCode, title: 'Check-in', subtitle: 'Presença por QR' },
-    // Comemoração (Confraternização de fim de ano) — liberada pra todos.
-    { to: '/confraternizacao', badgeIcon: PartyPopper, title: 'Comemoração', subtitle: 'Festa de fim de ano', festa: true },
     ].sort((a, b) => labelCurto(a.title).localeCompare(labelCurto(b.title), 'pt', { sensitivity: 'base' }))
-    // Confraternização (destaque) sai da ordem alfabética e vai pro centro da grade.
-    const _i = _arr.findIndex((c) => c.to === '/confraternizacao')
-    if (_i >= 0) _arr.splice(Math.floor(_arr.length / 2), 0, _arr.splice(_i, 1)[0])
     return _arr
   })()
   const desktop = useDesktop()
@@ -487,8 +481,6 @@ export function Home() {
       {/* Atalhos — exclusivo p/ quem tem acesso à Governança */}
       {usuario?.governanca?.tem && <AtalhosGovernanca />}
 
-      {/* Decoração de Natal — só aparece no tema 'natal' (em teste, mat 7) */}
-      <NatalDecor />
     </>
   )
 }
